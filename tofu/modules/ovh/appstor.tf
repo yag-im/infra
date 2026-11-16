@@ -11,7 +11,7 @@ resource "openstack_blockstorage_volume_v3" "appstor_volume" {
   name        = "appstor-volume"
   region      = var.appstor.nodes[count.index].ovh_region
   size        = var.appstor.volume_size
-  volume_type = "high-speed"
+  volume_type = "high-speed" # TODO: upgrade to high-speed-gen2
 }
 
 data "openstack_images_image_v2" "os_image" {

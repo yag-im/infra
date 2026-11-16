@@ -1,3 +1,8 @@
+locals {
+  conf_dir   = "/etc/postgresql"
+  pgdata_dir = "${var.pgdata}/pgdata"
+}
+
 resource "kubernetes_persistent_volume" "sqldb_data_local" {
   count = var.storage_class_name == "csi-hostpath-sc" ? 1 : 0
   metadata {
@@ -86,6 +91,10 @@ resource "kubernetes_stateful_set" "sqldb" {
         labels = {
           app = "sqldb"
         }
+        annotations = {
+          # rolls the pod whenever the postgres config changes
+          "checksum/postgres-conf" = sha256(jsonencode(kubernetes_config_map.sqldb_conf.data))
+        }
       }
       spec {
         container {
@@ -95,9 +104,7 @@ resource "kubernetes_stateful_set" "sqldb" {
           name              = "sqldb"
           args = [
             "postgres",
-            "-c", "work_mem=${var.postgres_work_mem}",
-            "-c", "logging_collector=off",
-            "-c", "log_destination=stderr",
+            "-c", "config_file=${local.conf_dir}/postgresql.conf",
           ]
           env_from {
             config_map_ref {
@@ -127,10 +134,15 @@ resource "kubernetes_stateful_set" "sqldb" {
             name       = "sqldb-data-mount"
             mount_path = var.pgdata
           }
+          volume_mount {
+            name       = "sqldb-conf-mount"
+            mount_path = local.conf_dir
+            read_only  = true
+          }
           lifecycle {
             pre_stop {
               exec {
-                command = ["sh", "-c", "pg_ctl -D ${var.pgdata}/pgdata -w -t 60 -m fast stop"]
+                command = ["sh", "-c", "pg_ctl -D ${local.pgdata_dir} -w -t 60 -m fast stop"]
               }
             }
           }
@@ -139,6 +151,12 @@ resource "kubernetes_stateful_set" "sqldb" {
           name = "sqldb-data-mount"
           persistent_volume_claim {
             claim_name = kubernetes_persistent_volume_claim.sqldb_data.metadata[0].name
+          }
+        }
+        volume {
+          name = "sqldb-conf-mount"
+          config_map {
+            name = kubernetes_config_map.sqldb_conf.metadata[0].name
           }
         }
       }
@@ -169,7 +187,7 @@ resource "kubernetes_config_map" "sqldb" {
     namespace = var.k8s_namespace
   }
   data = {
-    PGDATA          = "${var.pgdata}/pgdata"
+    PGDATA          = local.pgdata_dir
     ACCOUNTSVC_USER = var.accountsvc_user
     APPSVC_USER     = var.appsvc_user
     AUTHSVC_USER    = var.authsvc_user
@@ -178,6 +196,28 @@ resource "kubernetes_config_map" "sqldb" {
     SESSIONSVC_USER = var.sessionsvc_user
     TZ              = var.timezone
     YAG_DB          = var.yag_db
+  }
+}
+
+# Loads the initdb-generated postgresql.conf from PGDATA, then applies overrides (later settings win).
+# Settings changed via ALTER SYSTEM (postgresql.auto.conf) still take precedence over these.
+resource "kubernetes_config_map" "sqldb_conf" {
+  metadata {
+    name      = "sqldb-conf-cm"
+    namespace = var.k8s_namespace
+  }
+  data = {
+    "postgresql.conf" = <<-EOT
+      include '${local.pgdata_dir}/postgresql.conf'
+
+      work_mem = '${var.postgres_work_mem}'
+      logging_collector = off
+      log_destination = 'stderr'
+
+      shared_preload_libraries = 'pg_stat_statements'
+      pg_stat_statements.max = 5000
+      pg_stat_statements.track = 'all'
+    EOT
   }
 }
 
