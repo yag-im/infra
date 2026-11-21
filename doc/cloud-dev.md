@@ -88,6 +88,12 @@ Follow instructions from storage.md.
 
 ## k8s dashboard (Headlamp)
 
+Automated (port-forward + token auto-login + open in host browser):
+
+    /workspaces/infra/scripts/open_headlamp.sh dev
+
+Manual steps:
+
 Retrieve access token:
 
     cd /workspaces/infra/tofu/envs/dev

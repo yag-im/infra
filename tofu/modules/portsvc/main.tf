@@ -80,6 +80,7 @@ resource "kubernetes_config_map" "portsvc" {
     SQLDB_HOST                      = "sqldb.default.svc.cluster.local"
     SQLDB_PORT                      = 5432
     SQLDB_USERNAME                  = "portsvc"
+    SQLDB_ENGINE_OPTIONS            = jsonencode({"pool_pre_ping": true, "pool_size": 1, "max_overflow": 2, "pool_timeout": 10, "pool_recycle": 120})
   }
 }
 

@@ -84,7 +84,7 @@ locals {
   ver_bastion    = "0.0.5"
   ver_jobs       = "0.1.21"
   ver_jukeboxsvc = "0.5.2"
-  ver_portsvc    = "0.1.12"
+  ver_portsvc    = "0.1.13"
   ver_sessionsvc = "0.1.5"
   ver_sigsvc     = "0.1.10"
   ver_sqldb      = "0.0.2"
