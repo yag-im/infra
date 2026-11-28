@@ -47,12 +47,12 @@ locals {
       ssh_port : 2200
     }
   ]
-  docker_repo_prefix = "docker.io/library"
-  ovh_project_id = "d60289206102496ba63a80be4fa0e921"
-  ovh_endpoint = "ovh-us"
-  os_auth_url                      = "https://auth.cloud.ovh.us/v3"
-  os_identity_api_version          = "3"
-  os_username                      = "user-rNHnXtcC2j24"
+  docker_repo_prefix      = "docker.io/library"
+  ovh_project_id          = "d60289206102496ba63a80be4fa0e921"
+  ovh_endpoint            = "ovh-us"
+  os_auth_url             = "https://auth.cloud.ovh.us/v3"
+  os_identity_api_version = "3"
+  os_username             = "user-rNHnXtcC2j24"
   hostnames = {
     bastion    = "bastion.${local.public_tld}"
     grafana    = "grafana.${local.public_tld}"
@@ -162,17 +162,17 @@ module "jukeboxsvc" {
   # appstor_pvcs              = module.appstor_nfs.pvcs
   appstor_user               = "vagrant"
   jukebox_docker_repo_prefix = "${local.docker_repo_prefix}/jukebox"
-  ovh_project_id              = local.ovh_project_id
-  ovh_endpoint                = local.ovh_endpoint
-  os_auth_url                 = local.os_auth_url
-  os_identity_api_version     = local.os_identity_api_version
-  os_username                 = local.os_username
-  app_env                     = "local"
-  signaler_host = local.public_tld                     # this should go in headers (host) from jukebox to sigsvc for a proper routing
-  signaler_uri  = "ws://10.108.160.177/webrtc/streamd" # this should be a public gw ip (check kubectl get svc -n istio-gw-public istio-gw-public output)
-  stun_uri      = "stun://stun.l.google.com:19302"
+  ovh_project_id             = local.ovh_project_id
+  ovh_endpoint               = local.ovh_endpoint
+  os_auth_url                = local.os_auth_url
+  os_identity_api_version    = local.os_identity_api_version
+  os_username                = local.os_username
+  app_env                    = "local"
+  signaler_host              = local.public_tld                     # this should go in headers (host) from jukebox to sigsvc for a proper routing
+  signaler_uri               = "ws://10.108.160.177/webrtc/streamd" # this should be a public gw ip (check kubectl get svc -n istio-gw-public istio-gw-public output)
+  stun_uri                   = "stun://stun.l.google.com:19302"
   # secrets
-  sqldb_password = data.aws_ssm_parameter.sqldb_jukeboxsvc_password.value
+  sqldb_password         = data.aws_ssm_parameter.sqldb_jukeboxsvc_password.value
   ovh_application_key    = data.aws_ssm_parameter.ovh_application_key.value
   ovh_application_secret = data.aws_ssm_parameter.ovh_application_secret.value
   ovh_consumer_key       = data.aws_ssm_parameter.ovh_consumer_key.value
@@ -195,7 +195,7 @@ module "portsvc" {
   k8s_namespace   = "default"
   replicas        = 3
   # secrets
-  sqldb_password = data.aws_ssm_parameter.sqldb_portsvc_password.value
+  sqldb_password             = data.aws_ssm_parameter.sqldb_portsvc_password.value
   twitch_oauth_client_id     = var.twitch_oauth_client_id
   twitch_oauth_client_secret = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
 }
@@ -231,12 +231,12 @@ module "sqldb" {
   timezone           = var.timezone
   yag_db             = "yag"
   # users
-  accountsvc_user  = "accountsvc"
-  appsvc_user      = "appsvc"
-  authsvc_user     = "authsvc"
-  jukeboxsvc_user  = "jukeboxsvc"
-  portsvc_user     = "portsvc"
-  sessionsvc_user  = "sessionsvc"
+  accountsvc_user = "accountsvc"
+  appsvc_user     = "appsvc"
+  authsvc_user    = "authsvc"
+  jukeboxsvc_user = "jukeboxsvc"
+  portsvc_user    = "portsvc"
+  sessionsvc_user = "sessionsvc"
   # secrets
   accountsvc_password = data.aws_ssm_parameter.sqldb_accountsvc_password.value
   appsvc_password     = data.aws_ssm_parameter.sqldb_appsvc_password.value
@@ -258,16 +258,16 @@ module "webapi" {
   oauthlib_insecure_transport = 1
   oauthlib_relax_token_scope  = 1
   # secrets
-  secret_key                   = data.aws_ssm_parameter.authsvc_secret_key.value
-  sqldb_password               = data.aws_ssm_parameter.sqldb_authsvc_password.value
-  discord_oauth_client_id      = var.discord_oauth_client_id
-  discord_oauth_client_secret  = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
-  google_oauth_client_id       = var.google_oauth_client_id
-  google_oauth_client_secret   = data.aws_ssm_parameter.authsvc_google_oauth_client_secret.value
-  reddit_oauth_client_id       = var.reddit_oauth_client_id
-  reddit_oauth_client_secret   = var.reddit_oauth_client_secret
-  twitch_oauth_client_id       = var.twitch_oauth_client_id
-  twitch_oauth_client_secret   = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
+  secret_key                  = data.aws_ssm_parameter.authsvc_secret_key.value
+  sqldb_password              = data.aws_ssm_parameter.sqldb_authsvc_password.value
+  discord_oauth_client_id     = var.discord_oauth_client_id
+  discord_oauth_client_secret = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
+  google_oauth_client_id      = var.google_oauth_client_id
+  google_oauth_client_secret  = data.aws_ssm_parameter.authsvc_google_oauth_client_secret.value
+  reddit_oauth_client_id      = var.reddit_oauth_client_id
+  reddit_oauth_client_secret  = var.reddit_oauth_client_secret
+  twitch_oauth_client_id      = var.twitch_oauth_client_id
+  twitch_oauth_client_secret  = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
 }
 
 module "accountsvc" {
@@ -290,7 +290,7 @@ module "istio" {
   k8s_namespace   = "default"
 
   # endpoints exposed through the istio gateways (both public and private)
-  hostnames = local.hostnames
+  hostnames            = local.hostnames
   private_lb_subnet_id = module.ovh.private_lb_subnet_id
 }
 

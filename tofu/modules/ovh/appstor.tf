@@ -29,9 +29,9 @@ resource "openstack_compute_instance_v2" "appstor_instance" {
     fixed_ip_v4 = var.appstor.nodes[count.index].host # make sure dhcp is enabled in the priv network settings (sic!)
   }
   network {
-      name      = "Ext-Net"
+    name = "Ext-Net"
   }
-  region     = var.appstor.nodes[count.index].ovh_region
+  region = var.appstor.nodes[count.index].ovh_region
   lifecycle {
     ignore_changes = [
       image_id,

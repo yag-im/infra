@@ -56,10 +56,13 @@ class DnsStack(Stack):
 
             aws_r53.TxtRecord(
                 self,
-                id="yag-gmail-verification-rec",
+                id="yag-domain-verification-and-spf-rec",
                 zone=self.main_zone,
                 record_name="yag.im",
-                values=["google-site-verification=TWWcXxwWFb1p5-eT9mG70o4GAwHepA5plqmIBrDEWxw"],
+                values=[
+                    "google-site-verification=TWWcXxwWFb1p5-eT9mG70o4GAwHepA5plqmIBrDEWxw",
+                    "v=spf1 include:_spf.google.com ~all",
+                    ],
                 ttl=Duration.seconds(300),
             )
 
@@ -83,6 +86,17 @@ class DnsStack(Stack):
                 record_name="_gh-yag-im-o",
                 values=["ce1e203728"],
                 ttl=Duration.seconds(300),
+            )
+
+
+            aws_r53.TxtRecord(
+                self,
+                id="yag-gmail-dkim-rec",
+                zone=self.main_zone,
+                record_name="google._domainkey",
+                values=[
+                    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1Uvxs5sSYbI/TuR6NaMShM0HM7RZFcm5zds4JdcF9P4EjWonDLm6dw5uzXAyQyflIiFtaCP48S4H/2yWi8OCAQgxEReL3iWlhkLbj4RcukusDj8MCI4JIpmlpSolrxAPMtTsB7iadJ6qETQxolLwMk8ux07EnGT8LxSK4Bq6EriA4CO1mq7vjprBNwBdvEat/kx8vcydmOwEDLO/ZZrUK768mfX2v3IZe1/HdfHu2rfn+uRTIjI7Njk8IYWR2/m3k6jGqUCv4OED7dcY8v+DZaz878b6rTIoaynlGMcYuedIqwCeDi/IUOmHmZVXW6oJvIMZ2JYf4k1StZ0EkGKH0QIDAQAB"
+                ],
             )
         else:
             # create {env}.yag.im record in yag prod account

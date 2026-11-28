@@ -25,6 +25,7 @@ Manual steps to bootstrap DNS:
 ## Deploy
 
     cdk deploy --all --profile yag-dev -c env=dev
+    cdk diff --profile yag-prod -c env=prod
     cdk deploy --all --profile yag-prod -c env=prod
 
 ## Destroy

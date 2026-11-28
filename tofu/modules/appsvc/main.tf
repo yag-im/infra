@@ -76,14 +76,14 @@ resource "kubernetes_config_map" "appsvc" {
     namespace = var.k8s_namespace
   }
   data = {
-    DATA_CENTERS                    = jsonencode(var.dc_regions)
-    JUKEBOXSVC_URL                  = "http://jukeboxsvc.default.svc.cluster.local"
-    RUNNERS_CONF                    = jsonencode(var.runners)
-    SQLDB_DBNAME                    = "yag"
-    SQLDB_HOST                      = "sqldb.default.svc.cluster.local"
-    SQLDB_PORT                      = 5432
-    SQLDB_USERNAME                  = "appsvc"
-    SQLDB_ENGINE_OPTIONS            = jsonencode({"pool_pre_ping": true, "pool_size": 3, "max_overflow": 3, "pool_timeout": 10, "pool_recycle": 120})
+    DATA_CENTERS         = jsonencode(var.dc_regions)
+    JUKEBOXSVC_URL       = "http://jukeboxsvc.default.svc.cluster.local"
+    RUNNERS_CONF         = jsonencode(var.runners)
+    SQLDB_DBNAME         = "yag"
+    SQLDB_HOST           = "sqldb.default.svc.cluster.local"
+    SQLDB_PORT           = 5432
+    SQLDB_USERNAME       = "appsvc"
+    SQLDB_ENGINE_OPTIONS = jsonencode({ "pool_pre_ping" : true, "pool_size" : 3, "max_overflow" : 3, "pool_timeout" : 10, "pool_recycle" : 120 })
   }
 }
 

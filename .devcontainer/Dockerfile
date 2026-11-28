@@ -27,8 +27,8 @@ RUN python3 -m pip install ansible
 
 # nodejs install (required by aws-cdk)
 ENV NVM_DIR=/usr/local/share/nvm
-ENV NODE_VERSION=18
-RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+ENV NODE_VERSION=stable
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 RUN echo "source $NVM_DIR/nvm.sh && \
     nvm install $NODE_VERSION && \
     nvm alias default $NODE_VERSION && \
@@ -45,8 +45,9 @@ RUN npm install -g aws-cdk
 RUN python3 -m pip install python-openstackclient
 
 ## opentofu
-RUN wget https://github.com/opentofu/opentofu/releases/download/v1.6.2/tofu_1.6.2_amd64.deb \
-    && dpkg -i tofu_1.6.2_amd64.deb
+ENV OPENTOFU_VERSION=1.13.10
+RUN wget https://github.com/opentofu/opentofu/releases/download/v${OPENTOFU_VERSION}/tofu_${OPENTOFU_VERSION}_amd64.deb \
+    && dpkg -i tofu_${OPENTOFU_VERSION}_amd64.deb
 
 ## kubectl
 RUN curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" \

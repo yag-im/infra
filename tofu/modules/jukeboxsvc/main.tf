@@ -127,7 +127,7 @@ resource "kubernetes_config_map" "jukeboxsvc" {
     SQLDB_HOST                                        = "sqldb.default.svc.cluster.local"
     SQLDB_PORT                                        = 5432
     SQLDB_USERNAME                                    = "jukeboxsvc"
-    SQLDB_ENGINE_OPTIONS                              = jsonencode({"pool_pre_ping": true, "pool_size": 3, "max_overflow": 3, "pool_timeout": 10, "pool_recycle": 120})
+    SQLDB_ENGINE_OPTIONS                              = jsonencode({ "pool_pre_ping" : true, "pool_size" : 3, "max_overflow" : 3, "pool_timeout" : 10, "pool_recycle" : 120 })
   }
 }
 
@@ -137,7 +137,7 @@ resource "kubernetes_secret" "jukeboxsvc_env" {
     namespace = var.k8s_namespace
   }
   data = {
-    SQLDB_PASSWORD      = var.sqldb_password
+    SQLDB_PASSWORD         = var.sqldb_password
     OVH_APPLICATION_KEY    = var.ovh_application_key
     OVH_APPLICATION_SECRET = var.ovh_application_secret
     OVH_CONSUMER_KEY       = var.ovh_consumer_key

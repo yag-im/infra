@@ -338,16 +338,16 @@ module "webapi" {
   oauthlib_insecure_transport = 1
   oauthlib_relax_token_scope  = 1
   # secrets
-  secret_key                   = data.aws_ssm_parameter.authsvc_secret_key.value
-  sqldb_password               = data.aws_ssm_parameter.sqldb_authsvc_password.value
-  discord_oauth_client_id      = var.discord_oauth_client_id
-  discord_oauth_client_secret  = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
-  google_oauth_client_id       = var.google_oauth_client_id
-  google_oauth_client_secret   = data.aws_ssm_parameter.authsvc_google_oauth_client_secret.value
-  reddit_oauth_client_id       = var.reddit_oauth_client_id
-  reddit_oauth_client_secret   = data.aws_ssm_parameter.authsvc_reddit_oauth_client_secret.value
-  twitch_oauth_client_id       = var.twitch_oauth_client_id
-  twitch_oauth_client_secret   = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
+  secret_key                  = data.aws_ssm_parameter.authsvc_secret_key.value
+  sqldb_password              = data.aws_ssm_parameter.sqldb_authsvc_password.value
+  discord_oauth_client_id     = var.discord_oauth_client_id
+  discord_oauth_client_secret = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
+  google_oauth_client_id      = var.google_oauth_client_id
+  google_oauth_client_secret  = data.aws_ssm_parameter.authsvc_google_oauth_client_secret.value
+  reddit_oauth_client_id      = var.reddit_oauth_client_id
+  reddit_oauth_client_secret  = data.aws_ssm_parameter.authsvc_reddit_oauth_client_secret.value
+  twitch_oauth_client_id      = var.twitch_oauth_client_id
+  twitch_oauth_client_secret  = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
 }
 
 module "accountsvc" {

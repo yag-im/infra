@@ -146,13 +146,13 @@ module "sqldb" {
   portsvc_user    = "portsvc"
   sessionsvc_user = "sessionsvc"
   # secrets
-  accountsvc_password  = data.aws_ssm_parameter.sqldb_accountsvc_password.value
-  appsvc_password      = data.aws_ssm_parameter.sqldb_appsvc_password.value
-  authsvc_password     = data.aws_ssm_parameter.sqldb_authsvc_password.value
-  jukeboxsvc_password  = data.aws_ssm_parameter.sqldb_jukeboxsvc_password.value
-  portsvc_password     = data.aws_ssm_parameter.sqldb_portsvc_password.value
-  sessionsvc_password  = data.aws_ssm_parameter.sqldb_sessionsvc_password.value
-  postgres_password    = data.aws_ssm_parameter.sqldb_postgres_password.value
+  accountsvc_password = data.aws_ssm_parameter.sqldb_accountsvc_password.value
+  appsvc_password     = data.aws_ssm_parameter.sqldb_appsvc_password.value
+  authsvc_password    = data.aws_ssm_parameter.sqldb_authsvc_password.value
+  jukeboxsvc_password = data.aws_ssm_parameter.sqldb_jukeboxsvc_password.value
+  portsvc_password    = data.aws_ssm_parameter.sqldb_portsvc_password.value
+  sessionsvc_password = data.aws_ssm_parameter.sqldb_sessionsvc_password.value
+  postgres_password   = data.aws_ssm_parameter.sqldb_postgres_password.value
 }
 
 # --- Application Services ---
@@ -164,8 +164,8 @@ module "appsvc" {
   k8s_namespace   = "default"
   replicas        = 1
   # app config
-  dc_regions   = local.dc_regions
-  runners      = local.app_runners
+  dc_regions = local.dc_regions
+  runners    = local.app_runners
   # secrets
   sqldb_password = data.aws_ssm_parameter.sqldb_appsvc_password.value
 }
@@ -267,16 +267,16 @@ module "webapi" {
   oauthlib_insecure_transport = 1
   oauthlib_relax_token_scope  = 1
   # secrets
-  secret_key                   = data.aws_ssm_parameter.authsvc_secret_key.value
-  sqldb_password               = data.aws_ssm_parameter.sqldb_authsvc_password.value
-  discord_oauth_client_id      = local.discord_oauth_client_id
-  discord_oauth_client_secret  = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
-  google_oauth_client_id       = local.google_oauth_client_id
-  google_oauth_client_secret   = data.aws_ssm_parameter.authsvc_google_oauth_client_secret.value
-  reddit_oauth_client_id       = local.reddit_oauth_client_id
-  reddit_oauth_client_secret   = data.aws_ssm_parameter.authsvc_reddit_oauth_client_secret.value
-  twitch_oauth_client_id       = local.twitch_oauth_client_id
-  twitch_oauth_client_secret   = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
+  secret_key                  = data.aws_ssm_parameter.authsvc_secret_key.value
+  sqldb_password              = data.aws_ssm_parameter.sqldb_authsvc_password.value
+  discord_oauth_client_id     = local.discord_oauth_client_id
+  discord_oauth_client_secret = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
+  google_oauth_client_id      = local.google_oauth_client_id
+  google_oauth_client_secret  = data.aws_ssm_parameter.authsvc_google_oauth_client_secret.value
+  reddit_oauth_client_id      = local.reddit_oauth_client_id
+  reddit_oauth_client_secret  = data.aws_ssm_parameter.authsvc_reddit_oauth_client_secret.value
+  twitch_oauth_client_id      = local.twitch_oauth_client_id
+  twitch_oauth_client_secret  = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
 }
 
 module "accountsvc" {
@@ -286,7 +286,7 @@ module "accountsvc" {
   k8s_namespace   = "default"
   replicas        = 1
   # app config
-  app_env         = "dev"
+  app_env = "dev"
   # secrets
   sqldb_password = data.aws_ssm_parameter.sqldb_accountsvc_password.value
 }
