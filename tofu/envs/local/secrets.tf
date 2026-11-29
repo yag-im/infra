@@ -32,6 +32,10 @@ data "aws_ssm_parameter" "sqldb_sessionsvc_password" {
   name = "/sqldb/sessionsvc_password"
 }
 
+data "aws_ssm_parameter" "sqldb_yag_password" {
+  name = "/sqldb/yag_password"
+}
+
 data "aws_ssm_parameter" "authsvc_secret_key" {
   name = "/authsvc/flask_secret_key"
 }

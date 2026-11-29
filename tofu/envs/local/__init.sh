@@ -37,6 +37,7 @@ minikube image load sigsvc:dev --overwrite=true
 minikube image load webapi:dev --overwrite=true
 minikube image load webapp:dev --overwrite=true
 minikube image load webproxy:dev --overwrite=true
+minikube image load yagsvc:dev --overwrite=true
 
 ./update.sh --first-pass
 

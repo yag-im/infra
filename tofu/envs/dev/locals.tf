@@ -34,6 +34,7 @@ locals {
     sqldb      = "0.0.154"
     webapi     = "0.3.10"
     webapp     = "0.6.22"
+    yagsvc     = "0.0.0"
   }
 
   region_mapping = {

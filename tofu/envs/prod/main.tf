@@ -90,6 +90,7 @@ locals {
   ver_sqldb      = "0.0.2"
   ver_webapi     = "0.3.15"
   ver_webapp     = "0.6.29"
+  ver_yagsvc     = "0.0.0"
 }
 
 module "appsvc" {
@@ -360,6 +361,44 @@ module "accountsvc" {
   app_env = "prod"
   # secrets
   sqldb_password = data.aws_ssm_parameter.sqldb_accountsvc_password.value
+}
+
+module "yagsvc" {
+  source          = "../../modules/yagsvc"
+  create_istio_vs = var.create_istio_vs
+  docker_image    = "${local.docker_repo_prefix}/yagsvc:${local.ver_yagsvc}"
+  k8s_namespace   = "default"
+  replicas        = 2
+  # app config
+  app_env                    = "prod"
+  appstor_user               = "debian"
+  dc_regions                 = ["us-west-1", "us-east-1"]
+  jukebox_docker_repo_prefix = "${local.docker_repo_prefix}/jukebox"
+  ovh_project_id             = var.ovh_project_id
+  ovh_endpoint               = var.ovh_endpoint
+  os_auth_url                = var.os_auth_url
+  os_identity_api_version    = var.os_identity_api_version
+  os_username                = var.os_username
+  runners = {
+    dosbox-x       = { ver = "2025.12.01", window_system = "x11" }
+    dosbox-staging = { ver = "0.82.0", window_system = "x11" }
+    dosbox         = { ver = "0.74-3", window_system = "x11" }
+    scummvm        = { ver = "2026.2.0", window_system = "x11" }
+    wine           = { ver = "11.0", window_system = "x11" }
+    retroarch      = { ver = "1.21.0", window_system = "x11" }
+    qemu           = { ver = "latest", window_system = "x11", memory = 2147483648 } # TODO: winxp only requirement
+  }
+  signaler_host = local.public_tld                           # this should go in headers (host) from jukebox to sigsvc for a proper routing
+  signaler_uri  = "wss://${local.public_tld}/webrtc/streamd" # this should be a public gw ip (check kubectl get svc -n istio-gw-public istio-gw-public output)
+  stun_uri      = "stun://stun.l.google.com:19302"
+  # secrets
+  igdb_client_id         = var.twitch_oauth_client_id
+  igdb_client_secret     = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
+  os_password            = data.aws_ssm_parameter.os_password.value
+  ovh_application_key    = data.aws_ssm_parameter.ovh_application_key.value
+  ovh_application_secret = data.aws_ssm_parameter.ovh_application_secret.value
+  ovh_consumer_key       = data.aws_ssm_parameter.ovh_consumer_key.value
+  sqldb_password         = data.aws_ssm_parameter.sqldb_yag_password.value
 }
 
 # TODO: istio, misc and otel modules should come at the end, otherwise tofu fails to init
