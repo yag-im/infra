@@ -62,7 +62,7 @@ A generation of a custom ssh config is required so ansible can ssh into VM nodes
 
 The last line (sed) is required for running ansible from a devcontainer environment.
 
-Make sure you've added all cluster nodes into /etc/hosts on the host machine so they become accessible from jukeboxsvcs'
+Make sure you've added all cluster nodes into /etc/hosts on the host machine so they become accessible from yagsvc's
 devcontainer under the `host.docker.internal` domain (see /etc/hosts section below).
 
 ### Init VMs (ansible-driven, run inside VSCodes' devcontainer)
@@ -141,7 +141,7 @@ Repeat the same with `INFRA_DC=eu-central-1`.
 
 #### Pre-populate docker images cache
 
-Run POST http://localhost:80/cluster/pull_image from jukeboxsvcs' tests/requests.http file.
+Run POST http://localhost:8080/jukebox/cluster/pull_image from yagsvc's tests/requests.http file.
 
 #### Validate cluster setup
 
@@ -156,7 +156,7 @@ From dev host (note ports difference):
     curl -v http://jukebox1.us-west-1.yag.vm:12375/v1.43/images/json
     curl -v http://jukebox1.eu-central-1.yag.vm:12385/v1.43/images/json
 
-From jukeboxsvcs' devcontainer (note hosts difference):
+From yagsvc's devcontainer (note hosts difference):
 
     curl -v http://host.docker.internal:12375/v1.43/images/json
     curl -v http://host.docker.internal:12385/v1.43/images/json
@@ -239,16 +239,16 @@ Obtain public and private gateway addresses in the minikube cluster using:
     127.0.0.1 jukebox1.us-west-1.yag.vm jukebox2.us-west-1.yag.vm
     127.0.0.1 jukebox1.eu-central-1.yag.vm jukebox2.eu-central-1.yag.vm
     # devcontainers
-    127.0.0.1 appsvc.yag.dc jukeboxsvc.yag.dc portsvc.yag.dc sessionsvc.yag.dc sigsvc.yag.dc sqldb.yag.dc webapi.yag.dc yag.dc accountsvc.yag.dc
+    127.0.0.1 sigsvc.yag.dc sqldb.yag.dc webapi.yag.dc yag.dc yagsvc.yag.dc
     # minikube: istio public
     10.x.x.x bastion.yag.mk grafana.yag.mk yag.mk
     # minikube: istio private
     10.x.x.x otelcol-gw.yag.mk
 
-Update `signaler_uri` in jukeboxs' config (infra/tofu/envs/{ENV}/main.tf). Set it to the ext IP of the public gateway.
+Update `signaler_uri` in yagsvc's config (infra/tofu/envs/{ENV}/main.tf). Set it to the ext IP of the public gateway.
 Then:
 
-    ./redeploy.sh jukeboxsvc
+    ./redeploy.sh yagsvc
 
 Update `otelcol_gw_ip` in ansible/envs/{ENV}/group_vars/all/env_all.yml
 (requires ansible update)

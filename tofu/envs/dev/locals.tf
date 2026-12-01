@@ -23,18 +23,13 @@ locals {
   }
 
   svc_versions = {
-    accountsvc = "0.0.4"
-    appsvc     = "0.3.21"
-    bastion    = "0.0.5"
-    jobs       = "0.1.19"
-    jukeboxsvc = "0.4.24"
-    portsvc    = "0.1.6"
-    sessionsvc = "0.1.3"
-    sigsvc     = "0.1.8"
-    sqldb      = "0.0.154"
-    webapi     = "0.3.10"
-    webapp     = "0.6.22"
-    yagsvc     = "0.0.0"
+    bastion = "0.0.5"
+    jobs    = "0.2.0"
+    sigsvc  = "0.1.11"
+    sqldb   = "0.0.154"
+    webapi  = "0.3.17"
+    webapp  = "0.6.30"
+    yagsvc  = "0.0.0"
   }
 
   region_mapping = {
@@ -71,44 +66,30 @@ locals {
     dosbox-x = {
       ver           = "2024.12.04"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
     }
     dosbox-staging = {
       ver           = "0.82.0"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
     }
     dosbox = {
       ver           = "0.74-3"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
     }
     scummvm = {
       ver           = "2.9.0"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
     }
     wine = {
       ver           = "11.0"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
     }
     retroarch = {
       ver           = "1.21.0"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
     }
     qemu = {
       ver           = "latest"
       window_system = "x11"
-      igpu          = false
-      dgpu          = false
       memory        = 2147483648
     }
   }

@@ -25,13 +25,8 @@ minikube tunnel & disown
 # TODO: awaiting creds to be created, means "kubectl get secrets" has "awsecr-cred" in the output
 # sleep 60
 
-minikube image load accountsvc:dev --overwrite=true
-minikube image load appsvc:dev --overwrite=true
 minikube image load bastion:dev --overwrite=true
 minikube image load jobs:dev --overwrite=true
-minikube image load jukeboxsvc:dev --overwrite=true
-minikube image load portsvc:dev --overwrite=true
-minikube image load sessionsvc:dev --overwrite=true
 minikube image load sqldb:dev --overwrite=true
 minikube image load sigsvc:dev --overwrite=true
 minikube image load webapi:dev --overwrite=true

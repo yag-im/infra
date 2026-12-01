@@ -113,7 +113,7 @@ resource "kubernetes_config_map" "yagsvc" {
   data = {
     # service
     APP_ENVIRONMENT = var.app_env
-    APP_LOG_LEVEL   = "INFO"
+    APP_LOG_LEVEL   = "DEBUG"
     # sqldb
     APP_DB_HOST              = "sqldb.default.svc.cluster.local"
     APP_DB_PORT              = 5432

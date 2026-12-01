@@ -5,22 +5,29 @@ title yag: run app golden flow
 actor user
 participant ua
 participant sigsvc
-participant sessionsvc
-
-participant appsvc
-participant jukeboxsvc
-participant jukebox node
 participant webapi
+participant yagsvc
+participant jukebox node
+
+note over webapi: proxy between the FE (ua) and yagsvc
 
 user->ua: open games catalog
 activate ua
 ua->webapi: get list of apps
 activate webapi
+webapi->yagsvc: get list of apps
+activate yagsvc
+webapi<--yagsvc: list of apps
+deactivate yagsvc
 ua<--webapi: list of apps
 deactivate webapi
 user->ua: click on game card
 ua->webapi: get app release details
 activate webapi
+webapi->yagsvc: get app release details
+activate yagsvc
+webapi<--yagsvc: app release details
+deactivate yagsvc
 ua<--webapi: app release details
 deactivate webapi
 user->ua: click "PLAY GAME" button
@@ -34,38 +41,24 @@ ua<--sigsvc: list: producers[...]
 ua->sigsvc: getSessionsList
 ua<--sigsvc: sessions: sessions[...]
 ua->sigsvc:createSession(\n    app_release_id\n    preferred_dcs\n    user_id\n    ws_conn:\n        id\n        consumer_id\n) -> session_id
-sigsvc->sessionsvc: create_session(...)
-activate sessionsvc
-sessionsvc->sessionsvc: SQLDB: get_user_sessions()
+sigsvc->yagsvc: create_session(...)
+activate yagsvc
+yagsvc->yagsvc: session: SQLDB: get_user_sessions()
 alt New session
-sessionsvc->appsvc: run_app()
-activate appsvc
-appsvc->appsvc: SQLDB: get_app_release()
-appsvc->jukeboxsvc: run_container()
-activate jukeboxsvc
-jukeboxsvc->jukebox node: run_container()
+yagsvc->yagsvc: app: run_app()
+yagsvc->yagsvc: app: SQLDB: get_app_release()
+yagsvc->jukebox node: jukebox: run_container()
 activate jukebox node
-jukeboxsvc<-jukebox node:container created
-appsvc<--jukeboxsvc: container created
-deactivate jukeboxsvc
-sessionsvc<--appsvc: app started
-deactivate appsvc
-sessionsvc->sessionsvc:SQLDB: create session (id=Sn)
-sigsvc<--sessionsvc:session created (id=Sn)
+yagsvc<-jukebox node:container created
+yagsvc->yagsvc: session: SQLDB: create session (id=Sn)
+sigsvc<--yagsvc:session created (id=Sn)
 ua<--sigsvc:sessionCreated (id=Sn)
 else Existing session
-sessionsvc->appsvc: resume_app()
-activate appsvc
-appsvc->jukeboxsvc: resume_container()
-activate jukeboxsvc
-jukeboxsvc->jukebox node: resume_container()
-jukeboxsvc<-jukebox node:container resumed
-appsvc<--jukeboxsvc: container resumed
-deactivate jukeboxsvc
-sessionsvc<--appsvc: app resumed
-deactivate appsvc
-sigsvc<--sessionsvc:session resumed (id=Sr)
-deactivate sessionsvc
+yagsvc->yagsvc: app: resume_app()
+yagsvc->jukebox node: jukebox: resume_container()
+yagsvc<-jukebox node:container resumed
+sigsvc<--yagsvc:session resumed (id=Sr)
+deactivate yagsvc
 ua<--sigsvc:sessionCreated (id=Sr)
 end
 sigsvc<--jukebox node: connect(ws_conn_id=...)

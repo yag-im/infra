@@ -3,10 +3,10 @@
 http://prometheus-operated.otel:9090
 http://loki-gateway.otel
 
-# pull docker images (run from jukeboxsvc node)
+# pull docker images (run from yagsvc container)
 
     curl -v --request POST \
-        --url http://localhost:80/cluster/pull_image \
+        --url http://localhost:8080/jukebox/cluster/pull_image \
         --header 'content-type: application/json' \
         --header 'user-agent: vscode-restclient' \
         --data '{"repository": "ghcr.io/yag-im/jukebox/x11_gpu-intel_scummvm","tag": "2.9.0"}'

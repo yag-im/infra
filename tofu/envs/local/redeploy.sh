@@ -15,6 +15,6 @@ minikube image load $MODULE:dev --overwrite=true --alsologtostderr
 ./update.sh
 
 # kubectl rollout restart deployment istio-gw-public -n istio-gw-public
-# kubectl rollout restart deployment jukeboxsvc-deployment
+# kubectl rollout restart deployment yagsvc-deployment
 # kubectl rollout restart deployment webapp-deployment
 # kubectl rollout restart deployment sigsvc-deployment

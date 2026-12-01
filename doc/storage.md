@@ -95,7 +95,7 @@ or cloud (NFS) mode:
 
 Binds `{appstor-vol}/{user_id}/{app_release_slug}/{app_release_uuid}` into `/opt/yag`
 
-# jukeboxsvc
+# yagsvc
 
 Performs apps cloning (apps -> clones) operation by SSH-ing into appstor instance and CoW-ing app bundle
 (check implementation in the [clone_app.sh](../ansible/roles/appstor/files/clone_app.sh)) script.

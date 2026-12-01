@@ -23,14 +23,6 @@ variable "behind_proxy" {
   default = false
 }
 
-variable "oauthlib_insecure_transport" {
-  type = string
-}
-
-variable "oauthlib_relax_token_scope" {
-  type = string
-}
-
 # app secrets
 
 variable "discord_oauth_client_id" {
@@ -58,10 +50,6 @@ variable "reddit_oauth_client_id" {
 }
 
 variable "reddit_oauth_client_secret" {
-  type = string
-}
-
-variable "sqldb_password" {
   type = string
 }
 

@@ -97,7 +97,7 @@ After [SQL DB](https://github.com/yag-im/sqldb) repo is cloned, SQL DB docker co
 manually. Follow instructions from the `development` section of the 
 [README](https://github.com/yag-im/sqldb?tab=readme-ov-file#development) document.
 This step will also require [ports](https://github.com/yag-im/ports) and 
-[portsvc](https://github.com/yag-im/portsvc) 
+[yagsvc](https://github.com/yag-im/yagsvc) 
 repositories to be cloned to init `games.releases` table from `ports` project:
 
     cd scripts
@@ -140,7 +140,7 @@ or by pulling them from `ghcr.io` repository:
 
 #### Docker API
 
-In order to control `jukebox` containers locally from [jukeboxsvc](https://github.com/yag-im/jukeboxsvc), docker daemon
+In order to control `jukebox` containers locally from [yagsvc](https://github.com/yag-im/yagsvc), docker daemon
 access should be exposed as below:
 
     # /etc/systemd/system/docker.service.d/override.conf
@@ -167,20 +167,16 @@ In order to map local folder into the runner container you need to create a dock
 
 You'll also need to run other services following README instructions from appropriate repositories:
 
-[appsvc](https://github.com/yag-im/appsvc)
-
 [jobs](https://github.com/yag-im/jobs)
-
-[jukeboxsvc](https://github.com/yag-im/jukeboxsvc)
-
-[sessionsvc](https://github.com/yag-im/sessionsvc)
 
 [sigsvc](https://github.com/yag-im/sigsvc)
 
 [webapi](https://github.com/yag-im/webapi)
 
+[yagsvc](https://github.com/yag-im/yagsvc)
+
 ### /etc/hosts modifications
 
 You'll also need to update `/etc/hosts` with a following entries:
 
-    127.0.0.1 appsvc.yag.dc jukeboxsvc.yag.dc sessionsvc.yag.dc sigsvc.yag.dc sqldb.yag.dc webapi.yag.dc yag.dc
+    127.0.0.1 sigsvc.yag.dc sqldb.yag.dc webapi.yag.dc yag.dc yagsvc.yag.dc

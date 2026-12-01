@@ -187,15 +187,10 @@ resource "kubernetes_config_map" "sqldb" {
     namespace = var.k8s_namespace
   }
   data = {
-    PGDATA          = local.pgdata_dir
-    ACCOUNTSVC_USER = var.accountsvc_user
-    APPSVC_USER     = var.appsvc_user
-    AUTHSVC_USER    = var.authsvc_user
-    JUKEBOXSVC_USER = var.jukeboxsvc_user
-    PORTSVC_USER    = var.portsvc_user
-    SESSIONSVC_USER = var.sessionsvc_user
-    TZ              = var.timezone
-    YAG_DB          = var.yag_db
+    PGDATA   = local.pgdata_dir
+    YAG_USER = var.yag_user
+    TZ       = var.timezone
+    YAG_DB   = var.yag_db
   }
 }
 
@@ -227,12 +222,7 @@ resource "kubernetes_secret" "sqldb" {
     namespace = var.k8s_namespace
   }
   data = {
-    ACCOUNTSVC_PASSWORD = var.accountsvc_password
-    APPSVC_PASSWORD     = var.appsvc_password
-    AUTHSVC_PASSWORD    = var.authsvc_password
-    JUKEBOXSVC_PASSWORD = var.jukeboxsvc_password
-    PORTSVC_PASSWORD    = var.portsvc_password
-    POSTGRES_PASSWORD   = var.postgres_password
-    SESSIONSVC_PASSWORD = var.sessionsvc_password
+    POSTGRES_PASSWORD = var.postgres_password
+    YAG_PASSWORD      = var.yag_password
   }
 }

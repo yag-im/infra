@@ -71,6 +71,6 @@ resource "kubernetes_config_map" "sigsvc" {
     namespace = var.k8s_namespace
   }
   data = {
-    SESSIONSVC_URL = "http://sessionsvc"
+    APP_YAGSVC_URL = "http://yagsvc"
   }
 }

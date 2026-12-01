@@ -4,32 +4,8 @@ data "aws_ssm_parameter" "otel_grafana_admin_password" {
   name = "/otel/grafana_admin_password"
 }
 
-data "aws_ssm_parameter" "sqldb_accountsvc_password" {
-  name = "/sqldb/accountsvc_password"
-}
-
-data "aws_ssm_parameter" "sqldb_appsvc_password" {
-  name = "/sqldb/appsvc_password"
-}
-
-data "aws_ssm_parameter" "sqldb_authsvc_password" {
-  name = "/sqldb/authsvc_password"
-}
-
-data "aws_ssm_parameter" "sqldb_jukeboxsvc_password" {
-  name = "/sqldb/jukeboxsvc_password"
-}
-
-data "aws_ssm_parameter" "sqldb_portsvc_password" {
-  name = "/sqldb/portsvc_password"
-}
-
 data "aws_ssm_parameter" "sqldb_postgres_password" {
   name = "/sqldb/postgres_password"
-}
-
-data "aws_ssm_parameter" "sqldb_sessionsvc_password" {
-  name = "/sqldb/sessionsvc_password"
 }
 
 data "aws_ssm_parameter" "sqldb_yag_password" {

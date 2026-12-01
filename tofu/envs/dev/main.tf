@@ -139,36 +139,13 @@ module "sqldb" {
   timezone           = var.timezone
   yag_db             = "yag"
   # users
-  accountsvc_user = "accountsvc"
-  appsvc_user     = "appsvc"
-  authsvc_user    = "authsvc"
-  jukeboxsvc_user = "jukeboxsvc"
-  portsvc_user    = "portsvc"
-  sessionsvc_user = "sessionsvc"
+  yag_user = "yag"
   # secrets
-  accountsvc_password = data.aws_ssm_parameter.sqldb_accountsvc_password.value
-  appsvc_password     = data.aws_ssm_parameter.sqldb_appsvc_password.value
-  authsvc_password    = data.aws_ssm_parameter.sqldb_authsvc_password.value
-  jukeboxsvc_password = data.aws_ssm_parameter.sqldb_jukeboxsvc_password.value
-  portsvc_password    = data.aws_ssm_parameter.sqldb_portsvc_password.value
-  sessionsvc_password = data.aws_ssm_parameter.sqldb_sessionsvc_password.value
-  postgres_password   = data.aws_ssm_parameter.sqldb_postgres_password.value
+  postgres_password = data.aws_ssm_parameter.sqldb_postgres_password.value
+  yag_password      = data.aws_ssm_parameter.sqldb_yag_password.value
 }
 
 # --- Application Services ---
-
-module "appsvc" {
-  source          = "../../modules/appsvc"
-  create_istio_vs = var.create_istio_vs
-  docker_image    = "${local.docker_repo_prefix}/appsvc:${local.svc_versions.appsvc}"
-  k8s_namespace   = "default"
-  replicas        = 1
-  # app config
-  dc_regions = local.dc_regions
-  runners    = local.app_runners
-  # secrets
-  sqldb_password = data.aws_ssm_parameter.sqldb_appsvc_password.value
-}
 
 module "bastion" {
   source          = "../../modules/bastion"
@@ -190,32 +167,6 @@ module "jobs" {
   enable_sessions_trim_job = true
 }
 
-module "jukeboxsvc" {
-  source          = "../../modules/jukeboxsvc"
-  create_istio_vs = var.create_istio_vs
-  docker_image    = "${local.docker_repo_prefix}/jukeboxsvc:${local.svc_versions.jukeboxsvc}"
-  k8s_namespace   = "default"
-  replicas        = 1
-  # app config
-  appstor_user               = "debian"
-  jukebox_docker_repo_prefix = "${local.docker_repo_prefix}/jukebox"
-  app_env                    = "dev"
-  ovh_project_id             = local.ovh_project_id
-  ovh_endpoint               = local.ovh_endpoint
-  os_auth_url                = local.os_auth_url
-  os_identity_api_version    = local.os_identity_api_version
-  os_username                = local.os_username
-  signaler_host              = local.public_tld                           # this should go in headers (host) from jukebox to sigsvc for a proper routing
-  signaler_uri               = "wss://${local.public_tld}/webrtc/streamd" # this should be a public gw ip (check kubectl get svc -n istio-gw-public istio-gw-public output)
-  stun_uri                   = "stun://stun.l.google.com:19302"
-  # secrets
-  sqldb_password         = data.aws_ssm_parameter.sqldb_jukeboxsvc_password.value
-  ovh_application_key    = data.aws_ssm_parameter.ovh_application_key.value
-  ovh_application_secret = data.aws_ssm_parameter.ovh_application_secret.value
-  ovh_consumer_key       = data.aws_ssm_parameter.ovh_consumer_key.value
-  os_password            = data.aws_ssm_parameter.os_password.value
-}
-
 module "webapp" {
   source          = "../../modules/webapp"
   create_istio_vs = var.create_istio_vs
@@ -224,28 +175,6 @@ module "webapp" {
   replicas        = 1
   app_env         = "dev"
   ga_id           = local.ga_id
-}
-
-module "portsvc" {
-  source          = "../../modules/portsvc"
-  create_istio_vs = var.create_istio_vs
-  docker_image    = "${local.docker_repo_prefix}/portsvc:${local.svc_versions.portsvc}"
-  k8s_namespace   = "default"
-  replicas        = 1
-  # secrets
-  sqldb_password             = data.aws_ssm_parameter.sqldb_portsvc_password.value
-  twitch_oauth_client_id     = local.twitch_oauth_client_id
-  twitch_oauth_client_secret = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
-}
-
-module "sessionsvc" {
-  source          = "../../modules/sessionsvc"
-  create_istio_vs = var.create_istio_vs
-  docker_image    = "${local.docker_repo_prefix}/sessionsvc:${local.svc_versions.sessionsvc}"
-  k8s_namespace   = "default"
-  replicas        = 1
-  # secrets
-  sqldb_password = data.aws_ssm_parameter.sqldb_sessionsvc_password.value
 }
 
 module "sigsvc" {
@@ -263,12 +192,9 @@ module "webapi" {
   k8s_namespace   = "default"
   replicas        = 1
   # app config
-  behind_proxy                = true
-  oauthlib_insecure_transport = 1
-  oauthlib_relax_token_scope  = 1
+  behind_proxy = true
   # secrets
   secret_key                  = data.aws_ssm_parameter.authsvc_secret_key.value
-  sqldb_password              = data.aws_ssm_parameter.sqldb_authsvc_password.value
   discord_oauth_client_id     = local.discord_oauth_client_id
   discord_oauth_client_secret = data.aws_ssm_parameter.authsvc_discord_oauth_client_secret.value
   google_oauth_client_id      = local.google_oauth_client_id
@@ -277,18 +203,6 @@ module "webapi" {
   reddit_oauth_client_secret  = data.aws_ssm_parameter.authsvc_reddit_oauth_client_secret.value
   twitch_oauth_client_id      = local.twitch_oauth_client_id
   twitch_oauth_client_secret  = data.aws_ssm_parameter.authsvc_twitch_oauth_client_secret.value
-}
-
-module "accountsvc" {
-  source          = "../../modules/accountsvc"
-  create_istio_vs = var.create_istio_vs
-  docker_image    = "${local.docker_repo_prefix}/accountsvc:${local.svc_versions.accountsvc}"
-  k8s_namespace   = "default"
-  replicas        = 1
-  # app config
-  app_env = "dev"
-  # secrets
-  sqldb_password = data.aws_ssm_parameter.sqldb_accountsvc_password.value
 }
 
 module "yagsvc" {
